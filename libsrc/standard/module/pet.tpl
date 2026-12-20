@@ -391,18 +391,7 @@ Module="EnhancedPETImage"
 	Name="AcquisitionNumber"							Type="3"
 	Name="AcquisitionDateTime"							Type="1C"	Condition="ImageTypeValue1OriginalAndNotLegacyConvertedPET" mbpo="true"
 	Name="AcquisitionDuration"							Type="1C"	Condition="ImageTypeValue1OriginalAndNotLegacyConvertedPET" mbpo="true"
-	Sequence="ReferencedRawDataSequence"				Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedWaveformSequence"				Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedImageEvidenceSequence"			Type="1C"	VM="1-n"	Condition="ReferencedImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="SourceImageEvidenceSequence"				Type="1C"	VM="1-n"	Condition="SourceImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
+	InvokeMacro="HierarchicalEvidenceReferenceMacro"
 	Name="SamplesPerPixel"							Type="1"	BinaryEnumValues="SamplesPerPixelIsOne"
 	Name="PhotometricInterpretation"				Type="1"	StringEnumValues="PhotometricInterpretationMonochrome2"
 	Name="BitsAllocated"							Type="1"	BinaryEnumValues="BitsAre16"

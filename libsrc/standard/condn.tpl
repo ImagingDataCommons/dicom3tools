@@ -2926,6 +2926,16 @@ Condition="ReferencedImageSequenceIsPresentInFunctionalGroups"
 	Element="ReferencedImageSequence"	Operator="Or"	ElementPresentInPathFromRoot="SharedFunctionalGroupsSequence"
 ConditionEnd
 
+Condition="ReferencedImageSequenceIsPresentInFunctionalGroupsAndNotLegacyConverted"
+	(
+		Element="ReferencedImageSequence"					ElementPresentInPathFromRootFirstItem="PerFrameFunctionalGroupsSequence"
+		Element="ReferencedImageSequence"	Operator="Or"	ElementPresentInPathFromRoot="SharedFunctionalGroupsSequence"
+	)
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedCTImageStorageSOPClassUID"
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedMRImageStorageSOPClassUID"
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedPETImageStorageSOPClassUID"
+ConditionEnd
+
 Condition="SourceImageSequenceIsPresent"
 	Element="SourceImageSequence"				ElementPresent=""
 ConditionEnd
@@ -2933,6 +2943,16 @@ ConditionEnd
 Condition="SourceImageSequenceIsPresentInFunctionalGroups"
 	Element="SourceImageSequence"						ElementPresentInPathFromRootFirstItem="PerFrameFunctionalGroupsSequence"
 	Element="SourceImageSequence"		Operator="Or"	ElementPresentInPathFromRoot="SharedFunctionalGroupsSequence"
+ConditionEnd
+
+Condition="SourceImageSequenceIsPresentInFunctionalGroupsAndNotLegacyConverted"
+	(
+		Element="SourceImageSequence"						ElementPresentInPathFromRootFirstItem="PerFrameFunctionalGroupsSequence"
+		Element="SourceImageSequence"		Operator="Or"	ElementPresentInPathFromRoot="SharedFunctionalGroupsSequence"
+	)
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedCTImageStorageSOPClassUID"
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedMRImageStorageSOPClassUID"
+	Element="SOPClassUID"		Operator="And"	Modifier="Not" StringConstantFromRootAttribute="LegacyConvertedEnhancedPETImageStorageSOPClassUID"
 ConditionEnd
 
 Condition="ImageTypeNotPresent"
@@ -6825,7 +6845,7 @@ Condition="ASLBolusCutoffFlagIsYes"
 ConditionEnd
 
 Condition="FunctionalSettlingPhaseFramesPresentIsYes"
-	Element="FunctionalSettlingPhaseFramesPresent"	StringValueFromRoot="YES"
+	Element="FunctionalSettlingPhaseFramesPresent"	StringValueFromRootAttribute="YES"
 ConditionEnd
 
 Condition="GraphicTypeIsPOINT"
