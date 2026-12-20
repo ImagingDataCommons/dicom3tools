@@ -232,21 +232,7 @@ DefineMacro="MRImageAndSpectroscopyInstanceMacro" InformationEntity="Image"
 	Name="AcquisitionNumber"						Type="3"
 	Name="AcquisitionDateTime"						Type="1C"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedMR" mbpo="true"
 	Name="AcquisitionDuration"						Type="1C"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedMR" mbpo="true"
-	Sequence="ReferencedRawDataSequence"			Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedWaveformSequence"			Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedImageEvidenceSequence"		Type="1C"	VM="1-n"	Condition="ReferencedImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="SourceImageEvidenceSequence"			Type="1C"	VM="1-n"	Condition="SourceImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedPresentationStateSequence"	Type="1C"	VM="1-n"	NoCondition=""	# real world
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
+	InvokeMacro="HierarchicalEvidenceReferenceMacro"
 	Name="ContentQualification"						Type="1C"	StringEnumValues="ContentQualification"	Condition="NotLegacyConvertedMR" mbpo="true"
 	Name="ResonantNucleus"							Type="1C"	StringDefinedTerms="ResonantNucleus"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedMR" mbpo="true"
 	Name="KSpaceFiltering"							Type="1C"	StringDefinedTerms="KSpaceFiltering"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedMR" mbpo="true"

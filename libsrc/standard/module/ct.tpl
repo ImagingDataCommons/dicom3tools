@@ -26,21 +26,7 @@ Module="EnhancedCTImage"
 	Name="AcquisitionNumber"								Type="3"
 	Name="AcquisitionDateTime"								Type="1C"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedCT" mbpo="true"
 	Name="AcquisitionDuration"								Type="2C"	Condition="ImageTypeValue1OriginalOrMixedAndNotLegacyConvertedCT" mbpo="true"
-	Sequence="ReferencedRawDataSequence"					Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedWaveformSequence"					Type="3"	VM="1-n"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedImageEvidenceSequence"				Type="1C"	VM="1-n"	Condition="ReferencedImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="SourceImageEvidenceSequence"					Type="1C"	VM="1-n"	Condition="SourceImageSequenceIsPresentInFunctionalGroups"
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
-	Sequence="ReferencedPresentationStateSequence"	Type="1C"	VM="1-n"	NoCondition=""	# real world
-		InvokeMacro="HierarchicalSOPInstanceReferenceMacro"
-	SequenceEnd
+	InvokeMacro="HierarchicalEvidenceReferenceMacro"
 	Name="SamplesPerPixel"									Type="1"	BinaryEnumValues="SamplesPerPixelIsOne"
 	Name="PhotometricInterpretation"						Type="1"	StringEnumValues="PhotometricInterpretationMonochrome2"
 	Name="BitsAllocated"									Type="1"	BinaryEnumValues="BitsAre16"
